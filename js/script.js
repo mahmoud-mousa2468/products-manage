@@ -6,7 +6,7 @@ var productImage=document.getElementById("productImage");
 var addBtn=document.getElementById("addBtn");
 var updateBtn=document.getElementById("updateBtn");
 var searchValue=document.getElementById("searchInput");
-var indexProduct=0;
+var indexProduct;
 var productsContainer=[];
 if(localStorage.getItem("products")!=null){
     productsContainer=JSON.parse( localStorage.getItem("products"));
@@ -44,9 +44,9 @@ function displayProducts() {
     document.getElementById("tbody").innerHTML=cartoona;
 }
 function addProduct() {
-    if (validationFun(productName,'msgName')&
-        validationFun(productPrice,'msgPrice')&
-        validationFun(productDesc,'msgDesc')&
+    if (validationFun(productName,'msgName')&&
+        validationFun(productPrice,'msgPrice')&&
+        validationFun(productDesc,'msgDesc')&&
         validationFun(productImage,'msgImage')) {
             
        var product={
@@ -62,6 +62,7 @@ function addProduct() {
     displayProducts(); 
     }else{
         alert("Please enter valid data");
+        return;
     }
 }
 function validationFun(ele,msgId) {
@@ -100,8 +101,8 @@ function setProductData(index) {
     updateBtn.classList.remove("d-none");
 }
 function updateProduct() {
-    if (validationFun(productName,'msgName')&
-        validationFun(productPrice,'msgPrice')&
+    if (validationFun(productName,'msgName')&&
+        validationFun(productPrice,'msgPrice')&&
         validationFun(productDesc,'msgDesc')) {
  var product={
         name:productName.value,
@@ -111,9 +112,13 @@ function updateProduct() {
         image:""
     }
     if (productImage.files[0]) {
-        product.image= `img/${productImage.files[0]?.name}` 
+        if(validationFun(productImage,'msgImage')){
+            product.image= `img/${productImage.files[0]?.name}` 
+        }else{
+        alert("Please enter valid image");
+        return;
+    }
     }else{
-        console.log(productsContainer[indexProduct].image);
         product.image=productsContainer[indexProduct].image;
     }
     productsContainer.splice(indexProduct, 1, product);
@@ -126,7 +131,6 @@ function updateProduct() {
         alert("Please enter valid data");
         return;
     }
-   
 }
 function clearForm() {
     productName.value="";
