@@ -7,10 +7,17 @@ var addBtn=document.getElementById("addBtn");
 var updateBtn=document.getElementById("updateBtn");
 var searchValue=document.getElementById("searchInput");
 var indexProduct;
+var searchTimer;
 var productsContainer=[];
 if(localStorage.getItem("products")!=null){
     productsContainer=JSON.parse( localStorage.getItem("products"));
     displayProducts();
+}
+function searchWithDebounce() {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+        displayProducts();
+    }, 500);
 }
 function displayProducts() {
     var term=searchValue.value.toLowerCase();
